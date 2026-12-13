@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.backup
+*.before-*
+*.fixed
+.env
+.env.*

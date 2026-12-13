@@ -1,0 +1,469 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090d18;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.header {
+  height: 65px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101727;
+  border-bottom: 1px solid #263047;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.logo span {
+  color: #ff3434;
+}
+
+.search-btn {
+  background: #202b40;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 15px;
+  font-size: 22px;
+}
+
+.search-box {
+  display: none;
+  padding: 15px;
+}
+
+.search-box.show {
+  display: block;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 13px;
+  background: #172238;
+  border: 1px solid #35425a;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  overflow-x: auto;
+}
+
+.categories button {
+  background: #19243a;
+  color: #ddd;
+  border: 1px solid #303d56;
+  padding: 9px 17px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.categories button.active {
+  background: #ed303c;
+  color: white;
+  border-color: #ed303c;
+}
+
+main {
+  padding: 15px;
+}
+
+.featured {
+  background: linear-gradient(120deg, #351323, #172d4c);
+  padding: 25px 20px;
+  border-radius: 18px;
+  min-height: 205px;
+}
+
+.live-badge {
+  color: #ff5151;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.featured h1 {
+  font-size: 25px;
+  line-height: 1.5;
+}
+
+.featured p {
+  color: #bdc7d9;
+  margin: 10px 0 18px;
+}
+
+.featured button {
+  background: #ed303c;
+  border: none;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 0 16px;
+}
+
+.section-title h2 {
+  font-size: 19px;
+}
+
+.section-title span {
+  color: #98a7c1;
+  font-size: 12px;
+}
+
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.channel-card {
+  background: #141e30;
+  border: 1px solid #263650;
+  border-radius: 14px;
+  padding: 17px 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.channel-logo {
+  width: 65px;
+  height: 65px;
+  margin: auto auto 12px;
+  border-radius: 14px;
+  background: #263650;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.channel-card h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.channel-card p {
+  font-size: 11px;
+  color: #9cabc2;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 0;
+  color: #aab5c7;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8290a8;
+  font-size: 12px;
+  line-height: 2;
+  margin-top: 25px;
+}
+
+@media (min-width: 650px) {
+  .channel-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  main {
+    max-width: 1100px;
+    margin: auto;
+  }
+}
+
+0
+
+/* MRM LIVE TV PLAYER */
+
+[hidden] {
+  display: none !important;
+}
+
+.back-button {
+  background: #202b40;
+  color: white;
+  border: 1px solid #35425a;
+  border-radius: 9px;
+  padding: 11px 18px;
+  margin: 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.video-container {
+  width: 100%;
+  background: #000;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.player-info {
+  padding: 20px;
+  background: #101a2b;
+  margin: 15px;
+  border-radius: 14px;
+  border: 1px solid #263650;
+}
+
+.player-info h2 {
+  font-size: 21px;
+  margin: 12px 0 7px;
+}
+
+.player-info p {
+  color: #9cabc2;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+#favoriteButton {
+  background: #ed303c;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.video-container video:fullscreen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+0
+
+
+/* MRM LIVE TV PLAYER */
+
+[hidden] {
+  display: none !important;
+}
+
+.back-button {
+  background: #202b40;
+  color: white;
+  border: 1px solid #35425a;
+  border-radius: 9px;
+  padding: 11px 18px;
+  margin: 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.video-container {
+  width: 100%;
+  background: #000;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.player-info {
+  padding: 20px;
+  background: #101a2b;
+  margin: 15px;
+  border-radius: 14px;
+  border: 1px solid #263650;
+}
+
+.player-info h2 {
+  font-size: 21px;
+  margin: 12px 0 7px;
+}
+
+.player-info p {
+  color: #9cabc2;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+#favoriteButton {
+  background: #ed303c;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.video-container video:fullscreen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+0
+
+
+/* LIVE SPORTS category styling */
+.categories button {
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.categories button[onclick*="Cricket"] {
+  border-color: #159b68;
+}
+
+.categories button[onclick*="Football"] {
+  border-color: #287bd5;
+}
+
+.categories button[onclick*="Sports"].active {
+  background: #ed303c;
+  color: white;
+}
+
+/* MRM LIVE MATCH CARDS */
+.match-heading {
+  padding: 20px;
+  margin: 10px 15px;
+  background: #101a2b;
+  border: 1px solid #263650;
+  border-radius: 14px;
+}
+
+.match-heading h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.match-heading p {
+  color: #9cabc2;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.match-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 15px;
+}
+
+.match-card {
+  background: #141e30;
+  border: 1px solid #263650;
+  border-radius: 14px;
+  padding: 17px;
+}
+
+.match-card h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.match-card p {
+  color: #9cabc2;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.match-status {
+  display: inline-block;
+  background: #263650;
+  color: #fff;
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.broadcast-note {
+  border-top: 1px solid #263650;
+  padding-top: 10px;
+  margin-top: 12px !important;
+}
+
+/* MATCH STATUS COLORS */
+.match-status.live {
+  background: #14532d;
+  color: #4ade80;
+  border: 1px solid #22c55e;
+}
+
+.match-status.upcoming {
+  background: #713f12;
+  color: #fde047;
+  border: 1px solid #eab308;
+}
+
+.match-status.finished {
+  background: #7f1d1d;
+  color: #f87171;
+  border: 1px solid #ef4444;
+}
+
+
+/* MRM MATCH WATCH LIVE BUTTON */
+.watch-live-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid #22c55e;
+  border-radius: 10px;
+  background: #14532d;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.watch-live-button:active {
+  opacity: 0.8;
+}
+
+
+.match-status.unknown {
+  background: #374151;
+  color: #e5e7eb;
+}
+

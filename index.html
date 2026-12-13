@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="MRM LIVE TV - Bangladesh Television">
+  <title>MRM LIVE TV</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">▶ MRM <span>LIVE TV</span></div>
+  <button class="search-btn" onclick="toggleSearch()">⌕</button>
+</header>
+
+<div class="search-box" id="searchBox">
+  <input type="text" id="searchInput"
+    placeholder="চ্যানেলের নাম লিখুন..."
+    oninput="searchChannels()">
+</div>
+
+<nav class="categories" id="categories">
+  <button class="active" onclick="filterChannels('All',this)">All</button>
+  <button onclick="filterChannels('News',this)">News</button>
+  <button onclick="filterChannels('Sports',this)">LIVE SPORTS</button>
+  <button onclick="filterChannels('Cricket',this)">LIVE CRICKET 🏏</button>
+  <button onclick="filterChannels('Football',this)">LIVE FOOTBALL ⚽</button>
+  <button onclick="filterChannels('Entertainment',this)">Entertainment</button>
+</nav>
+
+<main id="homeScreen">
+
+  <section class="featured">
+    <div class="live-badge">● LIVE TV</div>
+    <h1>বাংলাদেশের টিভি<br>এখন এক জায়গায়</h1>
+    <p>Watch your favourite channels</p>
+    <button onclick="document.getElementById('channels').scrollIntoView({behavior:'smooth'})">
+      Explore Channels →
+    </button>
+  </section>
+
+  <div class="section-title">
+    <h2>বাংলাদেশি চ্যানেল</h2>
+    <span id="channelCount">0 Channels</span>
+  </div>
+
+  <section class="channel-grid" id="channels"></section>
+
+  <p class="empty" id="empty" hidden>
+    কোনো চ্যানেল পাওয়া যায়নি।
+  </p>
+
+</main>
+
+<section id="playerScreen" hidden>
+  <button class="back-button" onclick="closePlayer()">
+    ← Back to Channels
+  </button>
+
+  <div class="video-container">
+    <video id="tvPlayer"
+      controls
+      playsinline
+      preload="none">
+    </video>
+
+    <iframe id="tvFrame"
+      hidden
+      title="MRM LIVE TV"
+      width="100%"
+      height="360"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="player-info">
+    <div class="live-badge">● LIVE</div>
+    <h2 id="playingChannel">Channel Name</h2>
+    <p id="playingCategory">Bangladesh TV</p>
+    <button id="favoriteButton" onclick="toggleFavorite()">
+      ♡ Add to Favourite
+    </button>
+  </div>
+</section>
+
+
+<section id="matchScreen" hidden>
+  <button class="back-button" onclick="closeMatches()">
+    ← Back to Channels
+  </button>
+
+  <div class="match-heading">
+    <h2 id="matchTitle">LIVE MATCHES</h2>
+    <p>সময়: বাংলাদেশ (ঢাকা)</p>
+    <p id="matchStatus">ম্যাচের তালিকা লোড হচ্ছে...</p>
+  </div>
+
+  <div id="matchList" class="match-list"></div>
+</section>
+
+<footer>
+  <p>© 2026 MRM LIVE TV</p>
+  <p>Made in Bangladesh 🇧🇩</p>
+</footer>
+
+<script src="app.js?v=6"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("MRM LIVE TV PWA Ready"))
+      .catch(error => console.error("PWA Error:", error));
+  });
+}
+</script>
+</body>
+</html>
