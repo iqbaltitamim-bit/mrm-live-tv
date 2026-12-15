@@ -153,7 +153,7 @@ function openChannel(channel) {
   } else if (channel.name === "Channel 24") {
     player.hidden = true;
     frame.hidden = false;
-    frame.src = "https://www.youtube-nocookie.com/embed/M75Nah4DEq0?autoplay=1&mute=0";
+    frame.src = "https://www.youtube-nocookie.com/embed/69li7Ocvx5A?autoplay=1&mute=0";
   } else if (channel.name === "Ekattor TV") {
     player.hidden = true;
     frame.hidden = false;
