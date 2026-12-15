@@ -141,7 +141,7 @@ function openChannel(channel) {
   if (channel.name === "Somoy TV") {
     player.hidden = true;
     frame.hidden = false;
-    frame.src = "https://www.youtube-nocookie.com/embed/bqRBvWSkWsA?autoplay=1&mute=0";
+    frame.src = "https://somoynews.com.bd/english/live-tv";
   } else if (channel.name === "Jamuna TV") {
     player.hidden = true;
     frame.hidden = false;
