@@ -599,6 +599,16 @@ function renderAds(ads) {
       link.rel = "noopener noreferrer";
       link.title = ad.title || "Advertisement";
 
+      link.addEventListener("click", () => {
+        if (ad.id) {
+          fetch("/.netlify/functions/stats", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ event: "click", adId: String(ad.id) })
+          }).catch(() => {});
+        }
+      });
+
       const image = document.createElement("img");
       image.src = imageUrl.href;
       image.alt = ad.title || "Advertisement";
@@ -629,6 +639,15 @@ async function loadChannels() {
   }
 
   searchChannels();
+}
+
+if (!sessionStorage.getItem("mrmVisitCounted")) {
+  sessionStorage.setItem("mrmVisitCounted", "1");
+  fetch("/.netlify/functions/stats", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ event: "visit" })
+  }).catch(() => {});
 }
 
 loadChannels();

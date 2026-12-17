@@ -49,10 +49,12 @@ export default async (request) => {
       const store = getStore("mrm-tv-data");
       const channels = await store.get("channels", { type: "json" });
       const ads = await store.get("ads", { type: "json" });
+      const stats = await store.get("stats", { type: "json" });
 
       return reply({
         channels: channels || null,
-        ads: Array.isArray(ads) ? ads : []
+        ads: Array.isArray(ads) ? ads : [],
+        stats: stats || { visitors: 0, adClicks: {} }
       });
     }
 

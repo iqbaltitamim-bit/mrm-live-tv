@@ -45,6 +45,24 @@ async function loadChannels() {
   const data = await response.json();
   if (Array.isArray(data.channels)) channels = data.channels;
   if (Array.isArray(data.ads)) ads = data.ads;
+
+  const stats = data.stats || { visitors: 0, adClicks: {} };
+  $("totalVisitors").textContent = Number(stats.visitors) || 0;
+
+  const clickBox = $("adClickStats");
+  clickBox.replaceChildren();
+
+  if (!ads.length) {
+    clickBox.textContent = "কোনো বিজ্ঞাপন নেই";
+  } else {
+    ads.forEach(ad => {
+      const item = document.createElement("p");
+      const clicks = Number((stats.adClicks || {})[ad.id]) || 0;
+      item.textContent = `${ad.title || "বিজ্ঞাপন"}: ${clicks} ক্লিক`;
+      clickBox.append(item);
+    });
+  }
+
   render();
   renderAds();
 }
