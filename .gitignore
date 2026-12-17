@@ -5,3 +5,6 @@ __pycache__/
 *.fixed
 .env
 .env.*
+
+bd.m3u
+node_modules/

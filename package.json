@@ -1,0 +1,24 @@
+{
+  "name": "mrm-live-tv",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iqbaltitamim-bit/mrm-live-tv.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/iqbaltitamim-bit/mrm-live-tv/issues"
+  },
+  "homepage": "https://github.com/iqbaltitamim-bit/mrm-live-tv#readme",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

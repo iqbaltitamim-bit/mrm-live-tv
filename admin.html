@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>MRM TV Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <h2>▶ MRM TV Admin</h2>
+    <button id="logoutBtn" hidden>Logout</button>
+  </header>
+
+  <main>
+    <section id="loginBox">
+      <h3>Admin Login</h3>
+      <input id="password" type="password" placeholder="Admin Password">
+      <button id="loginBtn">Login</button>
+    </section>
+
+    <section id="panel" hidden>
+      <h3>চ্যানেল পরিচালনা</h3>
+      <div id="channelList"></div>
+
+      <h3 id="formTitle">নতুন চ্যানেল যোগ</h3>
+      <input id="name" placeholder="চ্যানেলের নাম">
+      <input id="category" placeholder="ক্যাটাগরি (News/Sports)">
+      <input id="logo" placeholder="লোগো বা সংক্ষিপ্ত নাম">
+      <input id="url" placeholder="ভিডিও লিংক">
+      <button id="saveOne">চ্যানেল যোগ করুন</button>
+      <button id="cancelEdit" hidden>বাতিল</button>
+      <button id="saveAll">সব পরিবর্তন অনলাইনে Save</button>
+    </section>
+
+    <p id="message"></p>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

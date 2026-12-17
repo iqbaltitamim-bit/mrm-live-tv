@@ -1,5 +1,5 @@
 
-const channels = [
+let channels = [
   {name:"Somoy TV",category:"News",logo:"সময়",url:""},
   {name:"Jamuna TV",category:"News",logo:"যমুনা",url:""},
   {name:"Channel 24",category:"News",logo:"24",url:""},
@@ -32,6 +32,7 @@ const matchStreams = {
 let currentCategory = "All";
 let selectedChannel = null;
 let channelListScrollY = 0;
+let currentHls = null;
 
 let favorites = JSON.parse(
   localStorage.getItem("mrmFavorites") || "[]"
@@ -134,6 +135,11 @@ function openChannel(channel) {
   const player = document.getElementById("tvPlayer");
   const frame = document.getElementById("tvFrame");
 
+  if (currentHls) {
+    currentHls.destroy();
+    currentHls = null;
+  }
+
   player.pause();
   player.removeAttribute("src");
   player.load();
@@ -141,7 +147,39 @@ function openChannel(channel) {
   frame.hidden = true;
   frame.src = "about:blank";
 
-  if (channel.name === "Somoy TV") {
+  if (channel.url) {
+    const url = channel.url.trim();
+    const isHls = /\.m3u8(?:$|\?)/i.test(url);
+    const isMp4 = /\.mp4(?:$|\?)/i.test(url);
+
+    if (isHls || isMp4) {
+      frame.hidden = true;
+      player.hidden = false;
+
+      if (isHls && window.Hls && Hls.isSupported()) {
+        currentHls = new Hls();
+        currentHls.loadSource(url);
+        currentHls.attachMedia(player);
+        currentHls.on(Hls.Events.MANIFEST_PARSED, () => {
+          player.play().catch(() => {});
+        });
+      } else if (isHls && player.canPlayType("application/vnd.apple.mpegurl")) {
+        player.src = url;
+        player.play().catch(() => {});
+      } else if (isMp4) {
+        player.src = url;
+        player.play().catch(() => {
+          alert("ভিডিও চালু করা যায়নি। লিংকটি পরীক্ষা করুন।");
+        });
+      } else {
+        alert("এই ব্রাউজারে M3U8 চালানো যাচ্ছে না।");
+      }
+    } else {
+      player.hidden = true;
+      frame.hidden = false;
+      frame.src = url;
+    }
+  } else if (channel.name === "Somoy TV") {
     window.open("https://toffeelive.com/watch/Xi_Ga5oBNnOkwJLWkhKP", "_blank");
     return;
   } else if (channel.name === "ZOOM TV") {
@@ -218,6 +256,11 @@ function openChannel(channel) {
 function closePlayer() {
   const player = document.getElementById("tvPlayer");
   const frame = document.getElementById("tvFrame");
+
+  if (currentHls) {
+    currentHls.destroy();
+    currentHls = null;
+  }
 
   player.pause();
   player.removeAttribute("src");
@@ -526,6 +569,20 @@ function closeMatches() {
   window.scrollTo(0, 0);
 }
 
-renderChannels(channels);
-0
+async function loadChannels() {
+  try {
+    const response = await fetch("/.netlify/functions/channels");
+    if (!response.ok) throw new Error("লোড হয়নি");
 
+    const data = await response.json();
+    if (Array.isArray(data.channels)) {
+      channels = data.channels;
+    }
+  } catch (error) {
+    console.log("অনলাইন তালিকা পাওয়া যায়নি; আগের তালিকা ব্যবহার হচ্ছে।");
+  }
+
+  searchChannels();
+}
+
+loadChannels();

@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "mrm-live-tv-v5";
+const CACHE_NAME = "mrm-live-tv-v6";
 
 const APP_FILES = [
   "./",

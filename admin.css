@@ -1,0 +1,79 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090d18;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  background: #101727;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #263047;
+}
+
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 16px;
+}
+
+section {
+  background: #101727;
+  border: 1px solid #263047;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+h3 {
+  margin-bottom: 15px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #35415a;
+  border-radius: 7px;
+  background: #090d18;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 15px;
+  margin: 5px 3px 5px 0;
+  background: #1769d2;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#channelList > div {
+  padding: 12px;
+  margin: 8px 0;
+  background: #1a263b;
+  border-radius: 8px;
+}
+
+#message {
+  margin: 15px 0;
+  color: #8fc5ff;
+}
+
+[hidden] {
+  display: none !important;
+}
