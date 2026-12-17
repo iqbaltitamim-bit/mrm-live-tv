@@ -131,6 +131,7 @@ function openChannel(channel) {
   document.getElementById("playingCategory").textContent = channel.category;
 
   updateFavoriteButton();
+  renderPlayerChannels();
 
   const player = document.getElementById("tvPlayer");
   const frame = document.getElementById("tvFrame");
@@ -317,6 +318,41 @@ function updateFavoriteButton() {
   button.textContent = saved
     ? "♥ Added to Favourite"
     : "♡ Add to Favourite";
+}
+
+function renderPlayerChannels() {
+  const list = document.getElementById("playerChannelList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  channels.forEach(channel => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "player-channel-card";
+
+    if (selectedChannel && channel.name === selectedChannel.name) {
+      card.classList.add("active");
+    }
+
+    const logo = document.createElement("span");
+    logo.className = "player-channel-logo";
+    logo.textContent = channel.logo || channel.name.slice(0, 2);
+
+    const details = document.createElement("span");
+    details.className = "player-channel-details";
+
+    const name = document.createElement("strong");
+    name.textContent = channel.name;
+
+    const category = document.createElement("small");
+    category.textContent = channel.category;
+
+    details.append(name, category);
+    card.append(logo, details);
+    card.addEventListener("click", () => openChannel(channel));
+    list.appendChild(card);
+  });
 }
 
 
