@@ -141,3 +141,15 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Daily statistics */
+#dailyStats > p {
+  background: #1a263b;
+  border: 1px solid #263b58;
+  border-radius: 8px;
+  padding: 13px;
+  margin: 9px 0;
+  color: #d6e7ff;
+  overflow-wrap: anywhere;
+}

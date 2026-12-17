@@ -52,6 +52,49 @@ async function loadChannels() {
     .reduce((sum, value) => sum + (Number(value) || 0), 0);
   $("totalAdClicks").textContent = totalClicks;
 
+  const daily = stats.daily || {};
+  const dateParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const getPart = type =>
+    dateParts.find(part => part.type === type).value;
+
+  const today = `${getPart("year")}-${getPart("month")}-${getPart("day")}`;
+  const todayData = daily[today] || { visitors: 0, adClicks: {} };
+
+  const countClicks = data =>
+    Object.values(data.adClicks || {}).reduce(
+      (sum, value) => sum + (Number(value) || 0), 0
+    );
+
+  $("todayVisitors").textContent = Number(todayData.visitors) || 0;
+  $("todayAdClicks").textContent = countClicks(todayData);
+
+  const dailyBox = $("dailyStats");
+  dailyBox.replaceChildren();
+
+  for (let offset = 0; offset < 7; offset++) {
+    const date = new Date(Date.UTC(
+      Number(getPart("year")),
+      Number(getPart("month")) - 1,
+      Number(getPart("day")) - offset
+    ));
+
+    const key = date.toISOString().slice(0, 10);
+    const entry = daily[key] || { visitors: 0, adClicks: {} };
+
+    const item = document.createElement("p");
+    item.textContent =
+      `${key} — ভিজিটর: ${Number(entry.visitors) || 0}` +
+      ` | বিজ্ঞাপন ক্লিক: ${countClicks(entry)}`;
+
+    dailyBox.append(item);
+  }
+
   const clickBox = $("adClickStats");
   clickBox.replaceChildren();
 

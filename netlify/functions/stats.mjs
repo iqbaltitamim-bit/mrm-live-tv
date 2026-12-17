@@ -1,5 +1,17 @@
 import { getStore } from "@netlify/blobs";
 
+function dhakaDate() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const get = type => parts.find(p => p.type === type).value;
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
 export default async (request) => {
   try {
     if (request.method !== "POST") {
@@ -19,8 +31,25 @@ export default async (request) => {
       adClicks: {}
     };
 
+    stats.adClicks = stats.adClicks || {};
+    stats.daily = stats.daily || {};
+
+    const today = dhakaDate();
+
+    if (!stats.daily[today]) {
+      stats.daily[today] = {
+        visitors: 0,
+        adClicks: {}
+      };
+    }
+
+    const daily = stats.daily[today];
+    daily.adClicks = daily.adClicks || {};
+
     if (body.event === "visit") {
       stats.visitors = (Number(stats.visitors) || 0) + 1;
+      daily.visitors = (Number(daily.visitors) || 0) + 1;
+
     } else if (body.event === "click" && typeof body.adId === "string") {
       const ads = await store.get("ads", { type: "json" }) || [];
       const ad = ads.find(item =>
@@ -31,9 +60,12 @@ export default async (request) => {
         return new Response("Invalid ad", { status: 400 });
       }
 
-      stats.adClicks = stats.adClicks || {};
       stats.adClicks[body.adId] =
         (Number(stats.adClicks[body.adId]) || 0) + 1;
+
+      daily.adClicks[body.adId] =
+        (Number(daily.adClicks[body.adId]) || 0) + 1;
+
     } else {
       return new Response("Invalid event", { status: 400 });
     }
