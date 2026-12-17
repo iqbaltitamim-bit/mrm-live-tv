@@ -7,6 +7,7 @@ const channels = [
   {name:"Ekattor TV",category:"News",logo:"71",url:""},
   {name:"ATN News",category:"News",logo:"ATN",url:""},
   {name:"NTV",category:"Entertainment",logo:"NTV",url:""},
+  {name:"ZOOM TV",category:"Entertainment",logo:"ZOOM",url:""},
   {name:"Channel i",category:"Entertainment",logo:"Ci",url:""},
   {name:"RTV",category:"Entertainment",logo:"RTV",url:""},
   {name:"Banglavision",category:"Entertainment",logo:"BV",url:""},
@@ -30,6 +31,7 @@ const matchStreams = {
 
 let currentCategory = "All";
 let selectedChannel = null;
+let channelListScrollY = 0;
 
 let favorites = JSON.parse(
   localStorage.getItem("mrmFavorites") || "[]"
@@ -117,6 +119,7 @@ function openChannel(channel) {
   }
 
   selectedChannel = channel;
+  channelListScrollY = window.scrollY;
 
   document.getElementById("homeScreen").hidden = true;
   document.getElementById("categories").hidden = true;
@@ -139,13 +142,16 @@ function openChannel(channel) {
   frame.src = "about:blank";
 
   if (channel.name === "Somoy TV") {
+    window.open("https://toffeelive.com/watch/Xi_Ga5oBNnOkwJLWkhKP", "_blank");
+    return;
+  } else if (channel.name === "ZOOM TV") {
     player.hidden = true;
     frame.hidden = false;
-    frame.src = "https://somoynews.com.bd/english/live-tv";
+    frame.src = "https://www.zoomtventertainment.com/live-tv";
   } else if (channel.name === "Jamuna TV") {
     player.hidden = true;
     frame.hidden = false;
-    frame.src = "https://www.youtube-nocookie.com/embed/0-rwSA4wMp4?autoplay=1&mute=0";
+    frame.src = "https://www.youtube.com/embed/live_stream?channel=UCN6sm8iHiPd0cnoUardDAnw";
   } else if (channel.name === "Independent TV") {
     player.hidden = true;
     frame.hidden = false;
@@ -153,11 +159,11 @@ function openChannel(channel) {
   } else if (channel.name === "Channel 24") {
     player.hidden = true;
     frame.hidden = false;
-    frame.src = "https://www.youtube-nocookie.com/embed/69li7Ocvx5A?autoplay=1&mute=0";
+    frame.src = "https://www.youtube.com/embed/live_stream?channel=UCHLqIOMPk20w-6cFgkA90jw";
   } else if (channel.name === "Ekattor TV") {
     player.hidden = true;
     frame.hidden = false;
-    frame.src = "https://www.youtube-nocookie.com/embed/we-X2YVtiSk?autoplay=1&mute=0";
+    frame.src = "https://www.youtube.com/embed/live_stream?channel=UCtqvtAVmad5zywaziN6CbfA";
   } else if (channel.name === "NTV") {
     player.hidden = true;
     frame.hidden = false;
@@ -173,7 +179,7 @@ function openChannel(channel) {
   } else if (channel.name === "ATN News") {
     player.hidden = true;
     frame.hidden = false;
-    frame.src = "https://www.youtube-nocookie.com/embed/KLWkM6RMTak?autoplay=1&mute=0";
+    frame.src = "https://www.youtube.com/embed/live_stream?channel=UCKlhfq1ILoAFav7iw5iCnfA";
   } else if (channel.name === "Deepto TV") {
     player.hidden = true;
     frame.hidden = false;
@@ -234,7 +240,9 @@ function closePlayer() {
   document.getElementById("categories").hidden = false;
   document.getElementById("searchBox").hidden = false;
 
-  window.scrollTo(0, 0);
+  requestAnimationFrame(() => {
+    window.scrollTo(0, channelListScrollY);
+  });
 }
 
 function toggleFavorite() {

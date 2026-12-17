@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "mrm-live-tv-v4";
+const CACHE_NAME = "mrm-live-tv-v5";
 
 const APP_FILES = [
   "./",
@@ -66,5 +66,3 @@ self.addEventListener("fetch", event => {
       })
   );
 });
-0
-
