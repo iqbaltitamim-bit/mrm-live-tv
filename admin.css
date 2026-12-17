@@ -77,3 +77,21 @@ button {
 [hidden] {
   display: none !important;
 }
+
+/* Advertisement Management */
+#adList > div {
+  padding: 12px;
+  margin: 8px 0;
+  background: #1a263b;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+#adList p {
+  margin: 8px 0;
+  color: #a9c8ee;
+}
+
+#adImage, #adTarget {
+  width: 100%;
+}

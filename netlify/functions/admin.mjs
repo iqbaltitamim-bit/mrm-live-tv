@@ -20,7 +20,6 @@ function validSession(request) {
 
   const [payload, signature] = parts;
   const expected = sign(payload);
-
   const a = Buffer.from(signature);
   const b = Buffer.from(expected);
 
@@ -46,9 +45,15 @@ export default async (request) => {
       if (!validSession(request)) {
         return reply({ error: "অনুমতি নেই" }, 401);
       }
+
       const store = getStore("mrm-tv-data");
       const channels = await store.get("channels", { type: "json" });
-      return reply({ channels: channels || null });
+      const ads = await store.get("ads", { type: "json" });
+
+      return reply({
+        channels: channels || null,
+        ads: Array.isArray(ads) ? ads : []
+      });
     }
 
     if (request.method !== "POST") {
@@ -88,6 +93,7 @@ export default async (request) => {
       })).toString("base64url");
 
       const token = payload + "." + sign(payload);
+
       return reply(
         { success: true },
         200,
@@ -106,6 +112,8 @@ export default async (request) => {
     if (!validSession(request)) {
       return reply({ error: "অনুমতি নেই" }, 401);
     }
+
+    const store = getStore("mrm-tv-data");
 
     if (body.action === "save-channels") {
       if (!Array.isArray(body.channels) || body.channels.length > 100) {
@@ -131,20 +139,50 @@ export default async (request) => {
 
       for (const channel of channels) {
         if (!channel.url) continue;
-
         try {
           const parsed = new URL(channel.url);
-          if (!["https:", "http:"].includes(parsed.protocol)) {
-            throw new Error("Invalid protocol");
-          }
+          if (!["https:", "http:"].includes(parsed.protocol)) throw new Error();
         } catch {
           return reply({ error: "চ্যানেলের লিংক সঠিক নয়" }, 400);
         }
       }
 
-      const store = getStore("mrm-tv-data");
       await store.setJSON("channels", channels);
+      return reply({ success: true });
+    }
 
+    if (body.action === "save-ads") {
+      if (!Array.isArray(body.ads) || body.ads.length > 20) {
+        return reply({ error: "সর্বোচ্চ ২০টি বিজ্ঞাপন রাখা যাবে" }, 400);
+      }
+
+      const ads = [];
+
+      for (const ad of body.ads) {
+        if (!ad || typeof ad !== "object" || Array.isArray(ad)) {
+          return reply({ error: "বিজ্ঞাপনের তথ্য সঠিক নয়" }, 400);
+        }
+
+        const imageUrl = String(ad.imageUrl || "").trim();
+        const targetUrl = String(ad.targetUrl || "").trim();
+
+        try {
+          if (new URL(imageUrl).protocol !== "https:") throw new Error();
+          if (new URL(targetUrl).protocol !== "https:") throw new Error();
+        } catch {
+          return reply({ error: "ছবি ও বিজ্ঞাপনের লিংক HTTPS হতে হবে" }, 400);
+        }
+
+        ads.push({
+          id: String(ad.id || "").slice(0, 50),
+          title: String(ad.title || "").trim().slice(0, 80),
+          imageUrl: imageUrl.slice(0, 2000),
+          targetUrl: targetUrl.slice(0, 2000),
+          enabled: ad.enabled === true
+        });
+      }
+
+      await store.setJSON("ads", ads);
       return reply({ success: true });
     }
 

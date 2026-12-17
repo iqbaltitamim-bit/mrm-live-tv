@@ -21,6 +21,8 @@ let channels = [
   {name:"Football Live",category:"Football",logo:"⚽",url:""}
 ];
 let editingIndex = -1;
+let ads = [];
+let editingAdIndex = -1;
 
 const $ = id => document.getElementById(id);
 const message = text => $("message").textContent = text;
@@ -41,10 +43,10 @@ async function loadChannels() {
   const response = await fetch(API);
   if (!response.ok) throw new Error("চ্যানেল লোড হয়নি");
   const data = await response.json();
-  if (Array.isArray(data.channels)) {
-    channels = data.channels;
-  }
+  if (Array.isArray(data.channels)) channels = data.channels;
+  if (Array.isArray(data.ads)) ads = data.ads;
   render();
+  renderAds();
 }
 
 function render() {
@@ -156,5 +158,120 @@ $("logoutBtn").onclick = async () => {
     clearForm();
     render();
     message("Logout হয়েছে");
+  }
+};
+
+
+function renderAds() {
+  const list = $("adList");
+  list.replaceChildren();
+
+  if (!ads.length) {
+    list.textContent = "এখনো কোনো বিজ্ঞাপন যোগ করা হয়নি।";
+    return;
+  }
+
+  ads.forEach((ad, index) => {
+    const item = document.createElement("div");
+    item.style.cssText = "padding:12px;margin:8px 0;background:#1a263b;border-radius:8px";
+
+    const title = document.createElement("strong");
+    title.textContent = ad.title || "নামহীন বিজ্ঞাপন";
+
+    const status = document.createElement("p");
+    status.textContent = ad.enabled ? "চালু আছে" : "বন্ধ আছে";
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.onclick = () => editAd(index);
+
+    const toggle = document.createElement("button");
+    toggle.textContent = ad.enabled ? "বন্ধ করুন" : "চালু করুন";
+    toggle.onclick = () => {
+      ads[index].enabled = !ads[index].enabled;
+      renderAds();
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      if (confirm("এই বিজ্ঞাপনটি মুছবে?")) {
+        ads.splice(index, 1);
+        renderAds();
+      }
+    };
+
+    item.append(title, status, edit, toggle, remove);
+    list.append(item);
+  });
+}
+
+function clearAdForm() {
+  ["adTitle", "adImage", "adTarget"].forEach(id => $(id).value = "");
+  editingAdIndex = -1;
+  $("adFormTitle").textContent = "নতুন বিজ্ঞাপন যোগ";
+  $("saveAd").textContent = "বিজ্ঞাপন যোগ করুন";
+  $("cancelAdEdit").hidden = true;
+}
+
+function editAd(index) {
+  const ad = ads[index];
+  $("adTitle").value = ad.title || "";
+  $("adImage").value = ad.imageUrl || "";
+  $("adTarget").value = ad.targetUrl || "";
+  editingAdIndex = index;
+  $("adFormTitle").textContent = "বিজ্ঞাপন পরিবর্তন";
+  $("saveAd").textContent = "পরিবর্তন যোগ করুন";
+  $("cancelAdEdit").hidden = false;
+  $("adFormTitle").scrollIntoView({ behavior: "smooth" });
+}
+
+$("saveAd").onclick = () => {
+  const title = $("adTitle").value.trim();
+  const imageUrl = $("adImage").value.trim();
+  const targetUrl = $("adTarget").value.trim();
+
+  if (!title || !imageUrl || !targetUrl) {
+    message("বিজ্ঞাপনের নাম, ছবির URL ও ওয়েবসাইটের লিংক লিখুন");
+    return;
+  }
+
+  try {
+    if (new URL(imageUrl).protocol !== "https:" ||
+        new URL(targetUrl).protocol !== "https:") {
+      throw new Error();
+    }
+  } catch {
+    message("ছবি ও ওয়েবসাইটের লিংক HTTPS হতে হবে");
+    return;
+  }
+
+  const ad = {
+    id: editingAdIndex >= 0 ? ads[editingAdIndex].id : String(Date.now()),
+    title,
+    imageUrl,
+    targetUrl,
+    enabled: editingAdIndex >= 0 ? ads[editingAdIndex].enabled : false
+  };
+
+  if (editingAdIndex >= 0) {
+    ads[editingAdIndex] = ad;
+  } else {
+    ads.push(ad);
+  }
+
+  clearAdForm();
+  renderAds();
+  message("বিজ্ঞাপন যোগ হয়েছে। অনলাইনে রাখতে Save চাপুন।");
+};
+
+$("cancelAdEdit").onclick = clearAdForm;
+
+$("saveAds").onclick = async () => {
+  try {
+    await request("save-ads", { ads });
+    message("বিজ্ঞাপন অনলাইনে Save হয়েছে");
+  } catch (error) {
+    message(error.message);
   }
 };

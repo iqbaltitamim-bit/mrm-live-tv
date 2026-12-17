@@ -3,10 +3,17 @@ import { getStore } from "@netlify/blobs";
 export default async () => {
   try {
     const store = getStore("mrm-tv-data");
-    const channels = await store.get("channels", { type: "json" });
+
+    const [channels, ads] = await Promise.all([
+      store.get("channels", { type: "json" }),
+      store.get("ads", { type: "json" })
+    ]);
 
     return new Response(JSON.stringify({
-      channels: Array.isArray(channels) ? channels : null
+      channels: Array.isArray(channels) ? channels : null,
+      ads: Array.isArray(ads)
+        ? ads.filter(ad => ad && ad.enabled === true)
+        : []
     }), {
       status: 200,
       headers: {
@@ -16,7 +23,7 @@ export default async () => {
     });
   } catch {
     return new Response(JSON.stringify({
-      error: "চ্যানেল লোড করা যায়নি"
+      error: "ডেটা লোড করা যায়নি"
     }), {
       status: 503,
       headers: { "Content-Type": "application/json" }

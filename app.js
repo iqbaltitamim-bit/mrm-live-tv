@@ -569,6 +569,51 @@ function closeMatches() {
   window.scrollTo(0, 0);
 }
 
+
+function renderAds(ads) {
+  const container = document.getElementById("adContainer");
+  if (!container) return;
+
+  container.replaceChildren();
+
+  const activeAds = Array.isArray(ads)
+    ? ads.filter(ad => ad && ad.enabled === true)
+    : [];
+
+  if (!activeAds.length) {
+    container.hidden = true;
+    return;
+  }
+
+  activeAds.forEach(ad => {
+    try {
+      const imageUrl = new URL(ad.imageUrl);
+      const targetUrl = new URL(ad.targetUrl);
+
+      if (imageUrl.protocol !== "https:" ||
+          targetUrl.protocol !== "https:") return;
+
+      const link = document.createElement("a");
+      link.href = targetUrl.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.title = ad.title || "Advertisement";
+
+      const image = document.createElement("img");
+      image.src = imageUrl.href;
+      image.alt = ad.title || "Advertisement";
+      image.loading = "lazy";
+
+      link.append(image);
+      container.append(link);
+    } catch {
+      // ভুল URL-এর বিজ্ঞাপন দেখানো হবে না
+    }
+  });
+
+  container.hidden = container.childElementCount === 0;
+}
+
 async function loadChannels() {
   try {
     const response = await fetch("/.netlify/functions/channels");
@@ -578,6 +623,7 @@ async function loadChannels() {
     if (Array.isArray(data.channels)) {
       channels = data.channels;
     }
+    renderAds(data.ads);
   } catch (error) {
     console.log("অনলাইন তালিকা পাওয়া যায়নি; আগের তালিকা ব্যবহার হচ্ছে।");
   }
