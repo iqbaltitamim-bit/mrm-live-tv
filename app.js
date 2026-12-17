@@ -675,6 +675,7 @@ async function loadChannels() {
   }
 
   searchChannels();
+  if (selectedChannel) renderPlayerChannels();
 }
 
 if (!sessionStorage.getItem("mrmVisitCounted")) {
