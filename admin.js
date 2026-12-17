@@ -48,6 +48,9 @@ async function loadChannels() {
 
   const stats = data.stats || { visitors: 0, adClicks: {} };
   $("totalVisitors").textContent = Number(stats.visitors) || 0;
+  const totalClicks = Object.values(stats.adClicks || {})
+    .reduce((sum, value) => sum + (Number(value) || 0), 0);
+  $("totalAdClicks").textContent = totalClicks;
 
   const clickBox = $("adClickStats");
   clickBox.replaceChildren();
